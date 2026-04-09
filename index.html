@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>伟达塑机工业有限公司 - WEIDA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            /* 核心调整：页首/页尾使用参考的深蓝色，整体保持明亮风格 */
+            --tech-blue: #0A3D8C; /* 主色调：参考示例的深蓝色 */
+            --tech-dark: #082F6B; /* 页眉/页尾深色（接近示例深蓝色） */
+            --tech-gray: #F8FAFC; /* 浅灰背景（内容区明亮底色） */
+            --tech-light: #FFFFFF; /* 白色（卡片/按钮） */
+            --tech-border: rgba(10, 61, 140, 0.15); /* 边框色（适配新主色） */
+            --gradient-blue: linear-gradient(135deg, #0A3D8C 0%, #062A5C 100%); /* 渐变蓝（适配新主色） */
+            --text-primary: #082F6B; /* 主要文字色（深色，适配明亮背景） */
+            --text-secondary: #475569; /* 次要文字色（中灰，适配明亮背景） */
+            --card-bg: #FFFFFF; /* 卡片背景（白色，明亮） */
+            --card-hover: rgba(10, 61, 140, 0.05); /* 卡片悬浮色（浅蓝） */
+            --hero-bg: #0A1A2F; /* 新首页背景色（匹配参考图深蓝色） */
+            /* 各板块背景调整 */
+            --about-bg: #F5F9FF; /* 关于我们-极浅蓝（明亮） */
+            --business-bg: #E6F0FF; /* 核心业务-浅蓝背景（明亮+蓝色系） */
+            --partner-bg: #F0F7FF; /* 合作伙伴-超浅蓝（明亮） */
+            /* 新增咨询详情页样式变量 */
+            --consult-bg: #F8FAFC;
+            --process-line: #0A3D8C;
+            --process-node: #FFFFFF;
+            --process-border: #0A3D8C;
+            /* 新增合作伙伴模块变量 */
+            --stat-number: #0A3D8C;
+            --quote-color: #0A3D8C;
+            --testimonial-bg: rgba(10, 61, 140, 0.03);
+        }
+
+        body {
+            color: var(--text-primary); /* 正文改为深色 */
+            background: var(--tech-gray); /* 页面整体明亮底色 */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 科技感背景装饰 - 适配明亮底色 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(10, 61, 140, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(10, 61, 140, 0.03) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        /* 响应式容器 - 核心适配基础 */
+        .container {
+            width: 100%;
+            padding-left: 20px;
+            padding-right: 20px;
+            margin: 0 auto;
+        }
+
+        /* 断点适配：平板/电脑 */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1320px;
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+        }
+
+        /* 导航 - 调整为参考的深蓝色系，保留科技感悬浮导航 */
+        .navbar {
+            background: rgba(8, 47, 107, 0.95); /* 接近示例的深蓝色，半透明 */
+            backdrop-filter: blur(12px);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--tech-border);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar:hover {
+            background: rgba(8, 47, 107, 1); /* 悬浮时加深 */
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--tech-light); /* 导航logo白色 */
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo::before {
+            content: '';
+            width: 8px;
+            height: 24px;
+            background: var(--gradient-blue);
+            border-radius: 4px;
+        }
+
+        .logo span {
+            color: #B8D4FF; /* 浅蓝高亮 */
+        }
+
+        /* 移动端导航菜单 - 汉堡按钮（小屏隐藏默认菜单） */
+        .menu-toggle {
+            display: block;
+            width: 30px;
+            height: 30px;
+            position: relative;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--tech-light); /* 汉堡按钮白色 */
+            position: absolute;
+            left: 0;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle span:nth-child(1) { top: 8px; }
+        .menu-toggle span:nth-child(2) { top: 14px; }
+        .menu-toggle span:nth-child(3) { bottom: 8px; }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100vh;
+            background: var(--tech-dark); /* 移动端菜单深色（参考示例） */
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            overflow: hidden;
+            transition: width 0.3s ease;
+            border-left: 1px solid var(--tech-border);
+            box-shadow: -2px 0 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu.active {
+            width: 80%;
+            max-width: 300px;
+            padding-top: 80px;
+        }
+
+        .nav-menu a {
+            color: var(--tech-light); /* 移动端菜单文字白色 */
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.2s ease;
+            font-size: 18px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease 0.1s;
+        }
+
+        .nav-menu.active a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #B8D4FF; /* 浅蓝下划线 */
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #B8D4FF; /* 悬浮浅蓝 */
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* 平板/电脑端显示默认导航 */
+        @media (min-width: 992px) {
+            .menu-toggle {
+                display: none;
+            }
+
+            .nav-menu {
+                position: static;
+                width: auto;
+                height: auto;
+                background: transparent;
+                flex-direction: row;
+                gap: 0;
+                border-left: none;
+                box-shadow: none;
+            }
+
+            .nav-menu a {
+                margin-left: 32px;
+                font-size: 15px;
+                opacity: 1;
+                transform: translateY(0);
+                color: var(--tech-light); /* 桌面端导航文字白色 */
+            }
+
+            .logo {
+                font-size: 26px;
+            }
+        }
+
+        /* 首屏 - 修改为参考图的深蓝色背景+网格（去掉原有背景图） */
+        .hero {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            /* 纯深蓝色背景 + 白色网格（匹配参考图风格） */
+            background: var(--hero-bg);
+            position: relative;
+            padding: 60px 0;
+            color: var(--tech-light); /* 首屏文字白色 */
+        }
+
+        /* 科技感网格装饰 - 适配新的深蓝色首页背景 */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+        }
+
+        .hero-content {
+            width: 100%;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: #B8D4FF; /* 浅蓝副标题 */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-subtitle::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: #B8D4FF;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(120deg, var(--tech-light) 0%, #B8D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 16px;
+            width: 100%;
+            margin-bottom: 36px;
+            color: rgba(255, 255, 255, 0.9); /* 首屏描述文字浅白 */
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--gradient-blue);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 12px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(10, 61, 140, 0.3);
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(10, 61, 140, 0.4);
+        }
+
+        .btn.outline {
+            background: transparent;
+            color: var(--tech-blue);
+            border: 1px solid var(--tech-border);
+            box-shadow: none;
+        }
+
+        .hero .btn.outline {
+            color: var(--tech-light); /* 首屏outline按钮文字白色 */
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero .btn.outline:hover {
+            border-color: var(--tech-light);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        /* 平板/电脑端首屏样式 */
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+                margin-bottom: 24px;
+            }
+
+            .hero p {
+                font-size: 18px;
+                margin-bottom: 42px;
+            }
+
+            .btn {
+                padding: 14px 32px;
+                font-size: 15px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .hero h1 {
+                font-size: 62px;
+            }
+
+            .hero p {
+                font-size: 20px;
+                margin-bottom: 48px;
+            }
+
+            .btn {
+                padding: 14px 36px;
+            }
+        }
+
+        /* 关于我们 - 明亮科技感模块 */
+        .about-section {
+            padding: 80px 0;
+            background: var(--about-bg); /* 极浅蓝明亮背景 */
+            position: relative;
+            /* 科技感纹理背景 */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(10, 61, 140, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(10, 61, 140, 0.03) 0%, transparent 20%);
+        }
+
+        /* 科技感分割线 */
+        .section-divider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--tech-blue) 50%, transparent 100%);
+        }
+
+        .about-section .title {
+            text-align: left;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--text-primary); /* 标题深色 */
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .about-section .title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-blue);
+            border-radius: 3px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-secondary); /* 正文中灰色 */
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .highlight-card {
+            background: var(--card-bg); /* 卡片白色背景 */
+            border: 1px solid var(--tech-border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* 浅阴影适配明亮风格 */
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            background: var(--card-hover);
+            border-color: var(--tech-blue);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .highlight-card h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--text-primary); /* 卡片标题深色 */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-card h4::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: var(--tech-blue);
+            border-radius: 2px;
+        }
+
+        .highlight-card p {
+            color: var(--text-secondary); /* 卡片描述中灰色 */
+            font-size: 14px;
+        }
+
+        /* 平板/电脑端关于我们样式 */
+        @media (min-width: 768px) {
+            .about-section {
+                padding: 100px 0;
+            }
+
+            .about-section .title {
+                font-size: 34px;
+                margin-bottom: 35px;
+                padding-bottom: 18px;
+            }
+
+            .about-highlights {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .about-text {
+                font-size: 17px;
+            }
+
+            .highlight-card {
+                padding: 24px;
+            }
+
+            .highlight-card h4 {
+                font-size: 18px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .about-section {
+                padding: 140px 0;
+            }
+
+            .about-section .title {
+                font-size: 40px;
+                margin-bottom: 40px;
+                padding-bottom: 20px;
+            }
+
+            .about-content {
+                flex-direction: row;
+                gap: 60px;
+                align-items: center;
+            }
+
+            .about-text {
+                flex: 1;
+            }
+
+            .about-highlights {
+                flex: 1;
+            }
+        }
+
+        /* 核心业务 - 浅蓝色背景（无方格背景） */
+        .business-section {
+            padding: 80px 0;
+            background: var(--business-bg); /* 只保留浅蓝色底色，去掉方格背景 */
+        }
+
+        .business-section .title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: var(--text-primary); /* 标题深色 */
+            font-weight: 700;
+        }
+
+        .business-section .title span {
+            color: var(--tech-blue);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            border-radius: 16px;
+            padding: 30px 20px;
+            position: relative;
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--card-bg); /* 卡片白色 */
+            border: 1px solid var(--tech-border);
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05); /* 浅阴影 */
+        }
+
+        /* 卡片科技感渐变装饰 - 适配新主色 */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(10, 61, 140, 0.05) 0%, transparent 100%);
+            border-radius: 0 0 0 100%;
+            z-index: 1;
+        }
+
+        .card-1, .card-2, .card-3 {
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        .card-4 {
+            background: var(--gradient-blue);
+            color: white;
+            border-color: transparent;
+        }
+
+        .card-4::before {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+        }
+
+        .card-number {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-4 .card-number {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-4 p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .card-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .card-1 .card-btn, .card-2 .card-btn, .card-3 .card-btn {
+            background: rgba(10, 61, 140, 0.05);
+            color: var(--tech-blue);
+            border: 1px solid var(--tech-border);
+        }
+
+        .card-1 .card-btn:hover, .card-2 .card-btn:hover, .card-3 .card-btn:hover {
+            background: var(--tech-blue);
+            color: white;
+            border-color: transparent;
+        }
+
+        .card-4 .card-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card-4 .card-btn:hover {
+            background: white;
+            color: var(--tech-blue);
+            border-color: transparent;
+        }
+
+        .card-btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* 平板/电脑端核心业务样式 */
+        @media (min-width: 768px) {
+            .business-section {
+                padding: 100px 0;
+            }
+
+            .business-section .title {
+                font-size: 34px;
+                margin-bottom: 50px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .card {
+                padding: 35px 25px;
+            }
+
+            .card h3 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .card p {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .business-section {
+                padding: 140px 0;
+            }
+
+            .business-section .title {
+                font-size: 40px;
+                margin-bottom: 60px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .card {
+                padding: 40px 30px;
+            }
+        }
+
+        /* 合作伙伴 - 优化后的样式，增加数据统计、客户证言、成功案例 */
+        .partner {
+            padding: 80px 0;
+            background: var(--partner-bg); /* 超浅蓝明亮背景 */
+            text-align: center;
+            /* 科技感点状纹理 */
+            background-image: 
+                radial-gradient(circle, rgba(10, 61, 140, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .partner .title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--text-primary); /* 标题深色 */
+            font-weight: 700;
+        }
+
+        .partner .subtitle {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* 数据统计模块 */
+        .partner-stats {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+            padding: 0 20px;
+        }
+
+        .stat-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px 20px;
+            border: 1px solid var(--tech-border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(10, 61, 140, 0.1);
+            border-color: var(--tech-blue);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--stat-number);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* 客户证言模块 */
+        .testimonial {
+            background: var(--testimonial-bg);
+            border-radius: 16px;
+            padding: 40px 30px;
+            margin-bottom: 50px;
+            position: relative;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        .testimonial-quote {
+            font-size: 48px;
+            color: var(--quote-color);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* 成功案例模块 */
+        .success-cases {
+            margin-bottom: 40px;
+        }
+
+        .case-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--tech-border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            text-align: left;
+            max-width: 900px;
+            margin: 0 auto 30px;
+        }
+
+        .case-item h3 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .case-item h3::before {
+            content: '';
+            width: 6px;
+            height: 24px;
+            background: var(--tech-blue);
+            border-radius: 3px;
+        }
+
+        .case-item p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .case-highlights {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .case-highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(10, 61, 140, 0.03);
+            border-radius: 8px;
+        }
+
+        .case-icon {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            background: var(--tech-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .case-content h4 {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .case-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* 合作邀请按钮 */
+        .partner-cta {
+            margin-top: 40px;
+        }
+
+        .partner-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .partner-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(10, 61, 140, 0.05);
+            color: var(--tech-blue);
+            border-radius: 50px;
+            font-weight: 500;
+            border: 1px solid var(--tech-border);
+            font-size: 14px;
+        }
+
+        /* 平板/电脑端合作伙伴样式 */
+        @media (min-width: 768px) {
+            .partner {
+                padding: 100px 0;
+            }
+
+            .partner .title {
+                font-size: 34px;
+                margin-bottom: 25px;
+            }
+
+            .partner .subtitle {
+                font-size: 18px;
+                margin-bottom: 50px;
+            }
+
+            .partner-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 56px;
+            }
+
+            .case-highlights {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .partner-badge {
+                padding: 8px 24px;
+                margin: 0 6px 12px;
+                font-size: 15px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .partner {
+                padding: 140px 0;
+            }
+
+            .partner .title {
+                font-size: 40px;
+                margin-bottom: 30px;
+            }
+
+            .case-highlights {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* 底部 - 调整为参考的深蓝色系 */
+        .footer {
+            background: var(--tech-dark); /* 页尾深色（参考示例） */
+            color: var(--tech-light); /* 页尾文字白色 */
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--tech-border);
+            position: relative; /* 新增：为返回首页按钮定位做准备 */
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--tech-light);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            color: #B8D4FF; /* 浅蓝高亮 */
+        }
+
+        .footer p {
+            margin-top: 10px;
+            opacity: 0.9;
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8); /* 页尾描述浅白 */
+        }
+
+        .footer-contact {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.9); /* 联系方式浅白 */
+            font-size: 14px;
+        }
+
+        .footer-contact-item svg {
+            width: 16px;
+            height: 16px;
+            fill: #B8D4FF; /* 浅蓝图标 */
+        }
+
+        /* 新增：返回首页按钮样式 */
+        .back-to-top {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: var(--tech-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            background: #082F6B;
+        }
+
+        /* 平板/电脑端底部样式 */
+        @media (min-width: 768px) {
+            .footer {
+                padding: 80px 0 40px;
+            }
+
+            .footer-logo {
+                font-size: 32px;
+            }
+
+            .footer-contact {
+                flex-direction: row;
+                gap: 30px;
+                margin: 30px 0;
+            }
+
+            .footer-contact-item {
+                font-size: 15px;
+            }
+            
+            /* 适配平板/电脑端返回首页按钮 */
+            .back-to-top {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+                bottom: 40px;
+                right: 40px;
+            }
+        }
+
+        /* 通用适配工具类 */
+        .no-scroll {
+            overflow: hidden;
+        }
+
+        /* ========== 详情页公共样式 ========== */
+        .detail-section {
+            padding: 80px 0;
+            background: var(--consult-bg);
+            display: none;
+            position: relative;
+        }
+        .detail-section.active {
+            display: block;
+        }
+        .detail-section .title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .detail-section .title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-blue);
+            border-radius: 3px;
+        }
+        .detail-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 20px;
+            border: 1px solid var(--tech-border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .detail-card h3 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .detail-card h3::before {
+            content: '';
+            width: 6px;
+            height: 24px;
+            background: var(--tech-blue);
+            border-radius: 3px;
+        }
+        .detail-card p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(10, 61, 140, 0.03);
+            border-radius: 8px;
+        }
+        .detail-item-icon {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            background: var(--tech-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .detail-item-content h4 {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .detail-item-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ========== 咨询管理服务详情 ========== */
+        .consult-detail {
+            padding: 80px 0;
+            background: var(--consult-bg);
+            display: none; /* 默认隐藏 */
+            position: relative;
+        }
+        .consult-detail.active {
+            display: block;
+        }
+        .consult-detail .section-divider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--tech-blue) 50%, transparent 100%);
+        }
+        .consult-detail .title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .consult-detail .title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-blue);
+            border-radius: 3px;
+        }
+        .consult-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .consult-service {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 20px;
+            border: 1px solid var(--tech-border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .consult-service h3 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .consult-service h3::before {
+            content: '';
+            width: 6px;
+            height: 24px;
+            background: var(--tech-blue);
+            border-radius: 3px;
+        }
+        .consult-service p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .service-list {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(10, 61, 140, 0.03);
+            border-radius: 8px;
+        }
+        .service-item-icon {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            min-height: 24px;
+            background: var(--tech-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .service-item-content h4 {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .service-item-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* 修复：服务流程完美对齐 */
+        .consult-process {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 20px;
+            border: 1px solid var(--tech-border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .consult-process h3 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .consult-process h3::before {
+            content: '';
+            width: 6px;
+            height: 24px;
+            background: var(--tech-blue);
+            border-radius: 3px;
+        }
+        .process-flow {
+            width: 100%;
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+        .flow-container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-width: 800px;
+            position: relative;
+        }
+        .flow-container::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 8%;
+            right: 8%;
+            height: 2px;
+            background: var(--process-line);
+            z-index: 1;
+        }
+        .flow-node {
+            width: 14%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .node-circle {
+            width: 40px;
+            height: 40px;
+            background: var(--process-node);
+            border: 2px solid var(--process-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--tech-blue);
+        }
+        .flow-node h4 {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-weight: 600;
+            width: 100%;
+        }
+        .flow-node p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            width: 100%;
+        }
+
+        .consult-advantage {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 20px;
+            border: 1px solid var(--tech-border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .consult-advantage h3 {
+            font-size: 22px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .consult-advantage h3::before {
+            content: '';
+            width: 6px;
+            height: 24px;
+            background: var(--tech-blue);
+            border-radius: 3px;
+        }
+        .advantage-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .advantage-item {
+            padding: 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(10, 61, 140, 0.05) 0%, transparent 100%);
+            border: 1px solid var(--tech-border);
+            transition: all 0.3s ease;
+        }
+        .advantage-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(10, 61, 140, 0.1);
+            border-color: var(--tech-blue);
+        }
+        .advantage-item h4 {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .advantage-item h4 svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--tech-blue);
+        }
+        .advantage-item p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* 返回按钮 */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--tech-blue);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 20px auto 0;
+            display: flex;
+            width: fit-content;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(10, 61, 140, 0.3);
+        }
+        .back-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        /* 平板/电脑端适配 */
+        @media (min-width: 768px) {
+            .detail-section, .consult-detail {
+                padding: 100px 0;
+            }
+            .detail-section .title, .consult-detail .title {
+                font-size: 34px;
+                margin-bottom: 50px;
+            }
+            .detail-card, .consult-service, .consult-process, .consult-advantage {
+                padding: 40px 30px;
+            }
+            .detail-card h3, .consult-service h3, .consult-process h3, .consult-advantage h3 {
+                font-size: 24px;
+            }
+            .detail-grid, .service-list, .advantage-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .flow-container {
+                min-width: 900px;
+            }
+            .node-circle {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+            .flow-node h4 {
+                font-size: 16px;
+            }
+            .flow-node p {
+                font-size: 13px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .detail-section, .consult-detail {
+                padding: 140px 0;
+            }
+            .detail-section .title, .consult-detail .title {
+                font-size: 40px;
+            }
+            .detail-grid, .service-list, .advantage-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .flow-container {
+                min-width: 1100px;
+            }
+            .flow-node h4 {
+                font-size: 18px;
+            }
+            .flow-node p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航 - 全设备适配的科技感悬浮导航 -->
+    <div class="navbar">
+        <div class="container">
+            <a href="#" class="logo"><span>WEIDA</span> 伟达塑机工业有限公司</a>
+            
+            <!-- 移动端汉堡菜单 -->
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <!-- 导航菜单 -->
+            <div class="nav-menu" id="navMenu">
+                <a href="#home">首页</a>
+                <a href="#about">关于我们</a>
+                <a href="#business">核心业务</a>
+                <a href="#partner">合作伙伴</a>
+                <a href="#contact">联系我们</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首屏 - 新的深蓝色背景+网格 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-subtitle">智能工业 · 全球布局</div>
+                <h1>伟达塑机工业有限公司<br>智能化工业综合服务商</h1>
+                <p>专注塑胶制品贸易、机械设备贸易、软件制作销售、咨询管理服务，与全球知名企业深度合作，业务覆盖多个国家与地区。</p>
+                <div>
+                    <a href="#business" class="btn">了解核心业务</a>
+                    <a href="#contact" class="btn outline">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 - 明亮科技感模块 -->
+    <section class="about-section" id="about">
+        <div class="section-divider"></div>
+        <div class="container">
+            <h2 class="title">关于伟达</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    伟达塑机工业有限公司（WEIDA PLASTICS AND MACHINERY INDUSTRIAL CO., LTD.）是一家立足香港、服务全球塑料行业的专业智能化工业综合服务商，专注塑胶制品贸易、机械设备贸易、软件开发销售、咨询管理服务四大核心领域。<br><br>
+                    公司以科技赋能产业升级，为全球客户量身定制可行性方案，提供全流程技术支持，核心竞争力在于个性化、智能化的自动化设计。凭借稳定品质与专业服务，我们在行业内积累优良口碑，与国内外多家知名企业深度合作，业务覆盖全球多个国家与地区，致力于成为客户长期信赖的合作伙伴。
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-card">
+                        <h4>行业口碑优良</h4>
+                        <p>深耕行业多年，凭借专业服务与稳定品质获得客户高度认可</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h4>知名企业合作</h4>
+                        <p>与全球工业领域头部企业建立长期稳定的战略合作关系</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h4>全球业务布局</h4>
+                        <p>业务覆盖亚洲、欧洲、美洲等多个国家与地区</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h4>智能科技驱动</h4>
+                        <p>以数字化、智能化技术赋能传统工业转型升级</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心业务 - 浅蓝色背景（无方格） -->
+    <section class="business-section" id="business">
+        <div class="container">
+            <h2 class="title">核心<span>业务</span></h2>
+            <div class="cards">
+                <!-- 卡片1：塑胶制品贸易 -->
+                <div class="card card-1">
+                    <div>
+                        <span class="card-number">01 - 塑胶制品贸易</span>
+                        <h3>塑胶制品贸易</h3>
+                        <p>食品级塑胶原料、包装容器材料、工业塑胶制品供应，合规认证，稳定货源，满足全球客户多样化需求。</p>
+                    </div>
+                    <div class="card-btn" id="plasticMoreBtn">
+                        了解更多
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 卡片2：机械设备贸易 -->
+                <div class="card card-2">
+                    <div>
+                        <span class="card-number">02 - 机械设备贸易</span>
+                        <h3>机械设备贸易</h3>
+                        <p>塑机设备、自动化设备、工业配套机械销售与服务，高效供应链，全球交付，提供一站式解决方案。</p>
+                    </div>
+                    <div class="card-btn" id="machineMoreBtn">
+                        了解更多
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 卡片3：软件制作及销售 -->
+                <div class="card card-3">
+                    <div>
+                        <span class="card-number">03 - 软件制作及销售</span>
+                        <h3>软件制作及销售</h3>
+                        <p>工业管理软件、自动化控制系统、企业数字化解决方案，智能高效适配产业升级，提升生产效率。</p>
+                    </div>
+                    <div class="card-btn" id="softwareMoreBtn">
+                        了解更多
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 卡片4：咨询管理服务（深蓝色渐变） -->
+                <div class="card card-4">
+                    <div>
+                        <span class="card-number">04 - 咨询管理服务</span>
+                        <h3>咨询管理服务</h3>
+                        <p>产业规划、流程优化、供应链管理、企业数字化咨询，专业团队落地赋能，助力企业降本增效。</p>
+                    </div>
+                    <div class="card-btn" id="consultMoreBtn">
+                        了解更多
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. 塑胶制品贸易详情 -->
+    <section class="detail-section" id="plasticDetail">
+        <div class="section-divider"></div>
+        <div class="container">
+            <h2 class="title">塑胶制品贸易详情</h2>
+            <div class="detail-card">
+                <h3>全品类塑胶制品供应</h3>
+                <p>我司提供覆盖食品、日用、工业、玩具等全场景合规塑胶制品，满足全球客户多元化采购需求：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>食品级塑料容器</h4>
+                            <p>食品级餐盒、保鲜盒、水杯、包装容器，通过国际安全认证，安全无毒，适用于餐饮、生鲜、食品加工行业。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>塑胶玩具与礼品</h4>
+                            <p>益智玩具、工艺礼品、公仔摆件，采用环保原料生产，符合儿童安全标准，款式丰富可定制。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>工业塑胶零部件</h4>
+                            <p>精密注塑件、结构件、配件，高精度、高强度，适配机械设备、电子电器、汽车配件等领域。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>包装与日用制品</h4>
+                            <p>塑料袋、包装盒、家居日用塑胶制品，环保可降解材质可选，支持定制印刷与规格。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">5</div>
+                        <div class="detail-item-content">
+                            <h4>定制化塑胶制品</h4>
+                            <p>根据客户图纸、需求开模定制，从设计到生产一站式交付，满足专属化场景使用。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3>稳定合规的原料供应链优势</h3>
+                <p>我们与全球头部石化企业、塑胶原料厂商长期战略合作，从源头保障品质与供应稳定：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>全球知名厂商合作</h4>
+                            <p>与中石化、中石油、巴斯夫、杜邦等国际一线原料企业长期合作，货源稳定可靠。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>全链路合规认证</h4>
+                            <p>所有原料与制品均通过FDA、LFGB、ROHS等国际安全环保认证，可提供完整检测报告。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>大规模稳定库存</h4>
+                            <p>香港+内地双仓备货，充足原料库存保障快速交付，不受市场波动影响。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3>为什么选择伟达塑胶制品</h3>
+                <p>选择我们，就是选择稳定、安全、高效、高性价比的一站式塑胶供应解决方案：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>品质全程可控</h4>
+                            <p>从原料到成品全流程质检，每批次出厂检测，杜绝不良品，品质稳定有保障。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>价格极具竞争力</h4>
+                            <p>源头直采+规模化生产，省去中间环节，为客户提供高性价比采购方案。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>全球快速交付</h4>
+                            <p>香港自有物流体系，全球配送网络，支持小批量试单与大批量订单快速发货。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>一对一专业服务</h4>
+                            <p>专属业务对接，从选型、定制、生产到售后全程跟进，响应快速，解决高效。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">5</div>
+                        <div class="detail-item-content">
+                            <h4>长期合作保障</h4>
+                            <p>多年行业口碑，数千家企业长期信赖，可签订长期供货协议，稳定陪伴企业发展。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="back-btn" id="backPlasticBtn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                返回核心业务
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. 机械设备贸易详情 -->
+    <section class="detail-section" id="machineDetail">
+        <div class="section-divider"></div>
+        <div class="container">
+            <h2 class="title">机械设备贸易详情</h2>
+            <div class="detail-card">
+                <h3>顶尖设备产品实力</h3>
+                <p>我司主营高端工业自动化设备与塑机产品，均来自国际一线品牌与国内头部厂商，性能行业领先：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>高精度注塑成型机</h4>
+                            <p>全系列伺服注塑机，高速、高效、节能，适用于精密零部件、日用品、玩具等全品类产品生产。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>自动化生产线设备</h4>
+                            <p>机械手、输送带、分拣机、包装机等自动化配套设备，实现无人化高效生产。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>辅助配套设备</h4>
+                            <p>模温机、干燥机、粉碎机、冷却塔等塑机周边设备，一站式配齐，运行稳定。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>智能数字化设备</h4>
+                            <p>带数据监测、远程控制、智能诊断的新一代工业设备，适配工厂智能化升级。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3>一站式交付与全球供应链</h3>
+                <p>从选型、采购、运输、安装到调试，我们提供全流程一站式交付服务，省心省力：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>专业方案定制</h4>
+                            <p>根据客户产品、产能、预算提供最优设备配置方案，避免浪费，性价比最高。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>全球物流配送</h4>
+                            <p>香港国际物流中心，覆盖全球的海运、陆运、空运网络，安全准时送达。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>上门安装调试</h4>
+                            <p>专业工程师团队上门安装、调试、培训，确保设备快速正常投产使用。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>手续全程代办</h4>
+                            <p>报关、清关、商检、税务等所有流程一站式代办，客户只需坐等收货投产。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3>完善售后解决方案</h3>
+                <p>设备交付不是结束，而是长期服务的开始，我们提供全生命周期售后保障：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>全国联保 + 全球保修</h4>
+                            <p>整机质保1-3年，核心部件更长保修，全球范围可享受官方保修服务。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>7×24小时快速响应</h4>
+                            <p>全天候技术支持热线，线上远程诊断+线下上门维修，快速解决设备故障。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>原厂配件供应</h4>
+                            <p>长期稳定提供原厂正品配件，价格透明，发货迅速，避免副厂配件损伤设备。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>定期保养服务</h4>
+                            <p>提供设备定期巡检、保养、维护服务，延长设备寿命，降低故障率。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">5</div>
+                        <div class="detail-item-content">
+                            <h4>终身技术支持</h4>
+                            <p>设备使用终身提供技术咨询、软件升级、操作培训等持续支持服务。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="back-btn" id="backMachineBtn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                返回核心业务
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. 软件制作及销售详情 -->
+    <section class="detail-section" id="softwareDetail">
+        <div class="section-divider"></div>
+        <div class="container">
+            <h2 class="title">软件制作及销售详情</h2>
+            <div class="detail-card">
+                <h3>专业技术研发团队</h3>
+                <p>我们拥有一支来自工业软件、自动化控制、人工智能领域的资深技术团队，实力雄厚，经验丰富：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>10年+工业软件经验</h4>
+                            <p>核心成员均拥有10年以上工业数字化、自动化软件开发经验，懂软件更懂工厂。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>全栈技术能力</h4>
+                            <p>覆盖前端、后端、嵌入式、物联网、大数据、AI算法，一站式技术支撑。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>行业专家顾问</h4>
+                            <p>聘请塑料、机械、制造行业资深专家担任顾问，确保软件贴合实际生产。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>持续研发迭代</h4>
+                            <p>每年投入大量研发资金，持续更新功能、优化体验，保持技术领先性。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3>核心技术与产品能力</h3>
+                <p>我们提供工业领域全场景软件产品，覆盖自动化控制、生产管理、数据监测、智能分析：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>工业自动化控制软件</h4>
+                            <p>设备联动控制、动作编程、逻辑控制，实现机器全自动运行，无需人工干预。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>生产现场管理系统</h4>
+                            <p>工单管理、排程管理、工序管理、人员管理、品质管理，实现车间透明化。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>智能数据监测系统</h4>
+                            <p>设备状态、温度、压力、产量、能耗实时监测，数据可视化大屏展示。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>企业数字化管理平台</h4>
+                            <p>集销售、采购、生产、库存、财务于一体的企业综合管理系统。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">5</div>
+                        <div class="detail-item-content">
+                            <h4>定制化软件开发</h4>
+                            <p>根据企业独特流程与需求，量身定制专属软件系统，完全匹配业务场景。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3>我们的核心技术优势</h3>
+                <p>以自动化、智能监测、生产管理为核心优势，真正帮助企业实现降本、增效、提质：</p>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-item-icon">1</div>
+                        <div class="detail-item-content">
+                            <h4>高度自动化能力</h4>
+                            <p>从设备控制到生产流程全链路自动化，减少人工依赖，提升效率30%-80%。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">2</div>
+                        <div class="detail-item-content">
+                            <h4>实时智能监测</h4>
+                            <p>7×24小时实时采集设备与生产数据，异常自动报警，避免停机损失。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">3</div>
+                        <div class="detail-item-content">
+                            <h4>精细化生产管理</h4>
+                            <p>工单、物料、工艺、品质、设备全流程数字化管理，成本清晰，过程可控。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">4</div>
+                        <div class="detail-item-content">
+                            <h4>数据驱动决策</h4>
+                            <p>生产报表、效率分析、损耗分析、预测分析，用数据辅助管理决策。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">5</div>
+                        <div class="detail-item-content">
+                            <h4>软硬一体化方案</h4>
+                            <p>软件+设备+服务一体化交付，系统无缝对接，稳定性远高于普通组合方案。</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-item-icon">6</div>
+                        <div class="detail-item-content">
+                            <h4>易操作易维护</h4>
+                            <p>界面简洁友好，无需专业IT人员，普通工人快速上手，降低使用门槛。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="back-btn" id="backSoftwareBtn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                返回核心业务
+            </button>
+        </div>
+    </section>
+
+    <!-- 4. 咨询管理服务详情 -->
+    <section class="consult-detail" id="consultDetail">
+        <div class="section-divider"></div>
+        <div class="container">
+            <h2 class="title">咨询管理服务详情</h2>
+            <div class="consult-content">
+                <!-- 1. 生产管理咨询服务介绍 -->
+                <div class="consult-service">
+                    <h3>我们提供的生产管理咨询服务</h3>
+                    <p>伟达塑机凭借多年工业领域深耕经验，为塑料行业客户提供全维度的生产管理咨询服务，聚焦解决企业生产环节的核心痛点，从流程梳理到落地执行，全周期赋能企业生产管理升级：</p>
+                    <div class="service-list">
+                        <div class="service-item">
+                            <div class="service-item-icon">1</div>
+                            <div class="service-item-content">
+                                <h4>生产流程诊断与优化</h4>
+                                <p>全面梳理现有生产流程，识别瓶颈环节与浪费点，结合行业最佳实践制定优化方案，提升生产效率20%-40%。</p>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-icon">2</div>
+                            <div class="service-item-content">
+                                <h4>数字化生产体系搭建</h4>
+                                <p>结合企业实际需求，规划并落地数字化生产管理系统，实现生产数据可视化、流程标准化、决策智能化。</p>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-icon">3</div>
+                            <div class="service-item-content">
+                                <h4>供应链协同管理</h4>
+                                <p>优化原料采购、库存管理、成品交付全链路，建立高效供应链协同机制，降低库存成本15%-30%。</p>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-icon">4</div>
+                            <div class="service-item-content">
+                                <h4>品质管控体系建设</h4>
+                                <p>建立符合国际标准的品质管控流程，制定关键质量控制点，提升产品良率，降低品质成本。</p>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-icon">5</div>
+                            <div class="service-item-content">
+                                <h4>产能规划与资源配置</h4>
+                                <p>基于市场需求与企业战略，科学规划产能布局，优化设备、人力、场地等资源配置效率。</p>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-icon">6</div>
+                            <div class="service-item-content">
+                                <h4>精益生产落地辅导</h4>
+                                <p>导入精益生产理念，通过现场辅导、员工培训、机制建立，帮助企业实现持续改善的生产文化。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 服务流程（已优化完美对齐） -->
+                <div class="consult-process">
+                    <h3>我们的服务流程</h3>
+                    <div class="process-flow">
+                        <div class="flow-container">
+                            <div class="flow-node">
+                                <div class="node-circle">1</div>
+                                <h4>需求调研</h4>
+                                <p>深入企业现场，访谈核心人员，明确管理痛点与改进目标</p>
+                            </div>
+                            <div class="flow-node">
+                                <div class="node-circle">2</div>
+                                <h4>方案制定</h4>
+                                <p>基于调研结果，结合行业经验制定个性化解决方案</p>
+                            </div>
+                            <div class="flow-node">
+                                <div class="node-circle">3</div>
+                                <h4>方案确认</h4>
+                                <p>与客户充分沟通，调整优化方案，达成共识</p>
+                            </div>
+                            <div class="flow-node">
+                                <div class="node-circle">4</div>
+                                <h4>落地执行</h4>
+                                <p>派驻专业团队现场辅导，分阶段推进方案落地</p>
+                            </div>
+                            <div class="flow-node">
+                                <div class="node-circle">5</div>
+                                <h4>效果验收</h4>
+                                <p>对照目标验收改进效果，形成验收报告</p>
+                            </div>
+                            <div class="flow-node">
+                                <div class="node-circle">6</div>
+                                <h4>持续跟进</h4>
+                                <p>定期回访，协助解决新问题，保障长期效果</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 服务优势与价值 -->
+                <div class="consult-advantage">
+                    <h3>我们的服务优势与价值</h3>
+                    <div class="advantage-list">
+                        <div class="advantage-item">
+                            <h4>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                行业深耕优势
+                            </h4>
+                            <p>专注塑料行业10+年，深刻理解塑机生产、塑胶加工全流程痛点，方案更贴合行业特性，落地性更强。</p>
+                        </div>
+                        <div class="advantage-item">
+                            <h4>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                全流程落地能力
+                            </h4>
+                            <p>不仅提供方案设计，更有专业团队全程辅导落地，从培训到执行，确保方案真正落地见效，而非纸上谈兵。</p>
+                        </div>
+                        <div class="advantage-item">
+                            <h4>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                数字化赋能价值
+                            </h4>
+                            <p>结合自主研发的工业管理软件，将咨询方案与数字化工具结合，实现管理效果的可量化、可追溯、可持续。</p>
+                        </div>
+                        <div class="advantage-item">
+                            <h4>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                成本可控保障
+                            </h4>
+                            <p>采用"效果付费"的灵活合作模式，以实际降本增效成果作为收费依据，降低客户投入风险。</p>
+                        </div>
+                        <div class="advantage-item">
+                            <h4>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                全球资源整合
+                            </h4>
+                            <p>整合全球塑料行业先进管理经验与技术资源，为客户提供国际化视野的解决方案。</p>
+                        </div>
+                        <div class="advantage-item">
+                            <h4>
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                长期陪伴服务
+                            </h4>
+                            <p>项目结束后提供1年免费跟进服务，协助企业解决新出现的管理问题，保障管理升级效果长期稳定。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 返回按钮 -->
+                <button class="back-btn" id="backConsultBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    返回核心业务
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作伙伴 - 优化后的模块 -->
+    <section class="partner" id="partner">
+        <div class="container">
+            <h2 class="title">客户认可 · 合作共赢</h2>
+            <p class="subtitle">
+                多年来，伟达塑机凭借专业的产品与服务，赢得了全球客户的高度认可与长期信赖。我们的解决方案帮助数百家企业实现了降本增效、转型升级，成为众多知名企业的长期战略合作伙伴。
+            </p>
+
+            <!-- 数据统计模块 - 修改了文本和数字 -->
+            <div class="partner-stats">
+                <div class="stat-item">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-label">设备服务台数</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">覆盖国家和地区</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">客户满意度</span>
+                </div>
+            </div>
+
+            <!-- 客户证言 -->
+            <div class="testimonial">
+                <span class="testimonial-quote">"</span>
+                <p class="testimonial-text">
+                    与伟达塑机合作多年，他们不仅提供高品质的食品级塑胶原料，更为我们量身定制了自动化生产解决方案。从设备选型到生产流程优化，伟达的专业团队全程跟进，帮助我们的发泡餐盒生产线效率提升了40%，成本降低了25%，真正实现了降本增效。
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">张</div>
+                    <div class="author-info">
+                        <h4>张总</h4>
+                        <p>美國FIVE STAR發泡餐盒生產廠家 总经理</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成功案例 -->
+            <div class="success-cases">
+                <div class="case-item">
+                    <h3>美國FIVE STAR發泡餐盒生產廠家 合作案例</h3>
+                    <p>
+                        美國FIVE STAR是北美知名的发泡餐盒生产企业，因产能不足、成本居高不下等问题，找到伟达塑机寻求解决方案。我们通过深入调研，为其提供了从原料供应、设备升级到生产管理的一站式解决方案。
+                    </p>
+                    <div class="case-highlights">
+                        <div class="case-highlight">
+                            <div class="case-icon">1</div>
+                            <div class="case-content">
+                                <h4>原料成本优化</h4>
+                                <p>通过全球供应链整合，为客户提供高性价比的食品级原料，原料成本降低18%。</p>
+                            </div>
+                        </div>
+                        <div class="case-highlight">
+                            <div class="case-icon">2</div>
+                            <div class="case-content">
+                                <h4>设备自动化升级</h4>
+                                <p>引入新一代伺服注塑机和自动化生产线，人工成本降低50%，生产效率提升40%。</p>
+                            </div>
+                        </div>
+                        <div class="case-highlight">
+                            <div class="case-icon">3</div>
+                            <div class="case-content">
+                                <h4>生产管理优化</h4>
+                                <p>导入数字化生产管理系统，产品良率提升至99.5%，交货周期缩短30%。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 合作优势标签 -->
+            <div class="partner-badges">
+                <span class="partner-badge">专业解决方案</span>
+                <span class="partner-badge">全球供应链</span>
+                <span class="partner-badge">降本增效</span>
+                <span class="partner-badge">长期稳定合作</span>
+                <span class="partner-badge">一站式服务</span>
+                <span class="partner-badge">技术支持保障</span>
+            </div>
+
+            <!-- 合作邀请 -->
+            <div class="partner-cta">
+                <a href="#contact" class="btn">与我们建立合作</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 - 深蓝色系 -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-logo"><span>WEIDA</span> 伟达塑机工业有限公司</div>
+            <div class="footer-contact">
+                <div class="footer-contact-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 22c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm-9.6-2.5c.1-.7.4-1.2.9-1.6.5-.3 1-.5 1.7-.5.7 0 1.2.2 1.7.5.5.4.8.9.9 1.6.1.7-.1 1.5-.6 2.1-.4.5-1 .7-1.8.7-.8 0-1.4-.2-1.8-.7-.5-.6-.7-1.4-.6-2.1zM20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 11c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/>
+                    </svg>
+                    <span>暂未填写</span>
+                </div>
+                <div class="footer-contact-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    <span>暂未填写</span>
+                </div>
+                <div class="footer-contact-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span>香港荔枝角道838号乐富中心10楼1007室</span>
+                </div>
+            </div>
+            <p>伟达塑机工业有限公司 | WEIDA | 智能化工业综合服务商 </p>
+            <p style="margin-top:40px; font-size:14px;">©<span id="copyright-year">2025</span> WEIDA 伟达塑机工业有限公司 版权所有</p>
+        </div>
+        
+        <!-- 新增：返回首页按钮 -->
+        <a href="#home" class="back-to-top">↑</a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCopyrightYear();
+            initNavigation();
+            initSmoothScroll();
+            initAllDetail(); // 统一初始化所有详情页
+        });
+
+        // 版权年份
+        function updateCopyrightYear() {
+            const yearElement = document.getElementById('copyright-year');
+            if (yearElement) yearElement.textContent = new Date().getFullYear();
+        }
+
+        // 导航
+        function initNavigation() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const body = document.body;
+            const navLinks = document.querySelectorAll('.nav-menu a');
+
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                body.classList.toggle('no-scroll');
+                const spans = menuToggle.querySelectorAll('span');
+                if (navMenu.classList.contains('active')) {
+                    spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+                } else {
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    body.classList.remove('no-scroll');
+                    const spans = menuToggle.querySelectorAll('span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                });
+            });
+        }
+
+        // 平滑滚动
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // 统一初始化所有4个详情页交互
+        function initAllDetail() {
+            const business = document.getElementById('business');
+            
+            // 1. 塑胶制品
+            const plasticMore = document.getElementById('plasticMoreBtn');
+            const plasticDetail = document.getElementById('plasticDetail');
+            const backPlastic = document.getElementById('backPlasticBtn');
+            
+            // 2. 机械设备
+            const machineMore = document.getElementById('machineMoreBtn');
+            const machineDetail = document.getElementById('machineDetail');
+            const backMachine = document.getElementById('backMachineBtn');
+            
+            // 3. 软件
+            const softwareMore = document.getElementById('softwareMoreBtn');
+            const softwareDetail = document.getElementById('softwareDetail');
+            const backSoftware = document.getElementById('backSoftwareBtn');
+            
+            // 4. 咨询
+            const consultMore = document.getElementById('consultMoreBtn');
+            const consultDetail = document.getElementById('consultDetail');
+            const backConsult = document.getElementById('backConsultBtn');
+
+            // 打开
+            plasticMore.addEventListener('click', () => {
+                business.style.display = 'none';
+                plasticDetail.classList.add('active');
+                window.scrollTo({ top: plasticDetail.offsetTop - 80, behavior: 'smooth' });
+            });
+            machineMore.addEventListener('click', () => {
+                business.style.display = 'none';
+                machineDetail.classList.add('active');
+                window.scrollTo({ top: machineDetail.offsetTop - 80, behavior: 'smooth' });
+            });
+            softwareMore.addEventListener('click', () => {
+                business.style.display = 'none';
+                softwareDetail.classList.add('active');
+                window.scrollTo({ top: softwareDetail.offsetTop - 80, behavior: 'smooth' });
+            });
+            consultMore.addEventListener('click', () => {
+                business.style.display = 'none';
+                consultDetail.classList.add('active');
+                window.scrollTo({ top: consultDetail.offsetTop - 80, behavior: 'smooth' });
+            });
+
+            // 返回 - 修复软件详情返回问题：增加移除active类
+            backPlastic.addEventListener('click', () => {
+                plasticDetail.classList.remove('active');
+                business.style.display = 'block';
+                window.scrollTo({ top: business.offsetTop - 80, behavior: 'smooth' });
+            });
+            backMachine.addEventListener('click', () => {
+                machineDetail.classList.remove('active');
+                business.style.display = 'block';
+                window.scrollTo({ top: business.offsetTop - 80, behavior: 'smooth' });
+            });
+            backSoftware.addEventListener('click', () => {
+                softwareDetail.classList.remove('active'); // 修复：增加这行代码
+                business.style.display = 'block';
+                window.scrollTo({ top: business.offsetTop - 80, behavior: 'smooth' });
+            });
+            backConsult.addEventListener('click', () => {
+                consultDetail.classList.remove('active');
+                business.style.display = 'block';
+                window.scrollTo({ top: business.offsetTop - 80, behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
